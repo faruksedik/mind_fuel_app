@@ -1,0 +1,187 @@
+2025-12-25 22:31:29,638 | INFO | main | <module> | MindFuel App started at 2025-12-25 22:31:29
+2025-12-25 22:31:29,638 | INFO | main | setup_users | Starting user setup...
+2025-12-25 22:31:29,684 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:29,699 | INFO | db_helpers | init_db | Table 'users' ensured.
+2025-12-25 22:31:29,708 | INFO | db_helpers | init_db | Table 'email_logs' ensured.
+2025-12-25 22:31:29,710 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:29,711 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:29,711 | INFO | db_helpers | init_db | Database initialization completed successfully.
+2025-12-25 22:31:29,712 | INFO | main | setup_users | Database initialized successfully.
+2025-12-25 22:31:29,746 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:29,749 | INFO | db_helpers | add_user | User created (email=faruksedik@yahoo.com id=1)
+2025-12-25 22:31:29,751 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:29,751 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:29,752 | INFO | main | setup_users | User faruksedik@yahoo.com added successfully.
+2025-12-25 22:31:29,787 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:29,789 | INFO | db_helpers | add_user | User created (email=faruksedik@gmail.com id=2)
+2025-12-25 22:31:29,790 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:29,790 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:29,791 | INFO | main | setup_users | User faruksedik@gmail.com added successfully.
+2025-12-25 22:31:29,828 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:29,829 | INFO | db_helpers | add_user | User created (email=sedikjafar@gmail.com id=3)
+2025-12-25 22:31:29,831 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:29,831 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:29,832 | INFO | main | setup_users | User sedikjafar@gmail.com added successfully.
+2025-12-25 22:31:29,868 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:29,869 | INFO | db_helpers | add_user | User created (email=matthewtoba5@gmail.com id=4)
+2025-12-25 22:31:29,871 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:29,871 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:29,871 | INFO | main | setup_users | User matthewtoba5@gmail.com added successfully.
+2025-12-25 22:31:29,871 | INFO | main | setup_users | All users added successfully.
+2025-12-25 22:31:29,872 | INFO | main | setup_users | User setup completed successfully.
+2025-12-25 22:31:29,872 | INFO | main | run_quote_dispatch | === Quote Dispatch Workflow Started ===
+2025-12-25 22:31:29,873 | INFO | quotes_api | fetch_quotes | Starting fetch from ZenQuotes API (limit=20, timeout=10s).
+2025-12-25 22:31:41,310 | WARNING | quotes_api | fetch_quotes | Attempt 1 failed due to network error: HTTPSConnectionPool(host='zenquotes.io', port=443): Read timed out. (read timeout=10). Retrying in 1 seconds...
+2025-12-25 22:31:46,470 | DEBUG | quotes_api | fetch_quotes | ZenQuotes API responded with status code 200.
+2025-12-25 22:31:46,471 | DEBUG | quotes_api | fetch_quotes | ZenQuotes API response parsed successfully.
+2025-12-25 22:31:46,472 | INFO | quotes_api | fetch_quotes | Successfully fetched 20 quote(s) from ZenQuotes API.
+2025-12-25 22:31:46,476 | INFO | main | run_quote_dispatch | Fetched 20 quotes successfully from ZenQuotes API.
+2025-12-25 22:31:46,476 | INFO | main | run_quote_dispatch | Sending daily quotes...
+2025-12-25 22:31:46,477 | INFO | email_helpers | send_emails_to_subscribers | Starting daily email dispatch...
+2025-12-25 22:31:46,512 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:46,516 | INFO | db_helpers | get_eligible_subscribers | Fetched 3 eligible subscriber(s) for frequency='daily'.
+2025-12-25 22:31:46,517 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:46,518 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:46,518 | DEBUG | quotes_api | get_random_quote | Attempting to select a random quote.
+2025-12-25 22:31:46,518 | INFO | quotes_api | get_random_quote | Random quote selected by author='Unknown'.
+2025-12-25 22:31:46,527 | DEBUG | email_helpers | build_message | Email message built for faruksedik@yahoo.com: 'The real measure of your wealt...'
+2025-12-25 22:31:49,728 | INFO | email_helpers | _send_smtp_message | Email sent successfully to faruksedik@yahoo.com
+2025-12-25 22:31:49,944 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:49,948 | INFO | db_helpers | log_email | Email log created: log_id=1, email=faruksedik@yahoo.com, status=sent, attempt=1
+2025-12-25 22:31:49,949 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:49,949 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:50,106 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:50,109 | INFO | db_helpers | update_last_sent | Updated last_email_received_at for user_id=1
+2025-12-25 22:31:50,111 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:50,112 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:50,112 | DEBUG | quotes_api | get_random_quote | Attempting to select a random quote.
+2025-12-25 22:31:50,112 | INFO | quotes_api | get_random_quote | Random quote selected by author='Bob Dylan'.
+2025-12-25 22:31:50,114 | DEBUG | email_helpers | build_message | Email message built for faruksedik@gmail.com: 'If you want to keep your memor...'
+2025-12-25 22:31:54,032 | INFO | email_helpers | _send_smtp_message | Email sent successfully to faruksedik@gmail.com
+2025-12-25 22:31:54,241 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:54,244 | INFO | db_helpers | log_email | Email log created: log_id=2, email=faruksedik@gmail.com, status=sent, attempt=1
+2025-12-25 22:31:54,247 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:54,247 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:54,281 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:54,284 | INFO | db_helpers | update_last_sent | Updated last_email_received_at for user_id=2
+2025-12-25 22:31:54,285 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:54,285 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:54,286 | DEBUG | quotes_api | get_random_quote | Attempting to select a random quote.
+2025-12-25 22:31:54,286 | INFO | quotes_api | get_random_quote | Random quote selected by author='Dalai Lama'.
+2025-12-25 22:31:54,287 | DEBUG | email_helpers | build_message | Email message built for matthewtoba5@gmail.com: 'Don't let the behavior of othe...'
+2025-12-25 22:31:57,259 | INFO | email_helpers | _send_smtp_message | Email sent successfully to matthewtoba5@gmail.com
+2025-12-25 22:31:57,487 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:57,490 | INFO | db_helpers | log_email | Email log created: log_id=3, email=matthewtoba5@gmail.com, status=sent, attempt=1
+2025-12-25 22:31:57,493 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:57,493 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:57,657 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:57,659 | INFO | db_helpers | update_last_sent | Updated last_email_received_at for user_id=4
+2025-12-25 22:31:57,661 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:57,661 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:57,662 | INFO | email_helpers | send_emails_to_subscribers | Daily email summary: 3/3 sent successfully.
+2025-12-25 22:31:57,662 | INFO | main | run_quote_dispatch | Sending weekly quotes...
+2025-12-25 22:31:57,663 | INFO | email_helpers | send_emails_to_subscribers | Starting weekly email dispatch...
+2025-12-25 22:31:57,697 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:31:57,699 | INFO | db_helpers | get_eligible_subscribers | Fetched 1 eligible subscriber(s) for frequency='weekly'.
+2025-12-25 22:31:57,700 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:31:57,700 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:31:57,700 | DEBUG | quotes_api | get_random_quote | Attempting to select a random quote.
+2025-12-25 22:31:57,701 | INFO | quotes_api | get_random_quote | Random quote selected by author='Johann Wolfgang von Goethe'.
+2025-12-25 22:31:57,702 | DEBUG | email_helpers | build_message | Email message built for sedikjafar@gmail.com: 'A person hears only what they ...'
+2025-12-25 22:32:01,712 | INFO | email_helpers | _send_smtp_message | Email sent successfully to sedikjafar@gmail.com
+2025-12-25 22:32:01,945 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:32:01,948 | INFO | db_helpers | log_email | Email log created: log_id=4, email=sedikjafar@gmail.com, status=sent, attempt=1
+2025-12-25 22:32:01,950 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:32:01,951 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:32:01,987 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:32:01,990 | INFO | db_helpers | update_last_sent | Updated last_email_received_at for user_id=3
+2025-12-25 22:32:01,991 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:32:01,992 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:32:01,992 | INFO | email_helpers | send_emails_to_subscribers | Weekly email summary: 1/1 sent successfully.
+2025-12-25 22:32:01,993 | INFO | main | run_quote_dispatch | Sending summary email to admin...
+2025-12-25 22:32:01,993 | INFO | email_helpers | send_summary_to_admin | Generating daily summary report for 2025-12-25...
+2025-12-25 22:32:02,030 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2025-12-25 22:32:02,033 | INFO | db_helpers | get_logs_for_date | Retrieved 4 email log(s) for date 2025-12-25
+2025-12-25 22:32:02,033 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2025-12-25 22:32:02,034 | DEBUG | db_helpers | db_connection | Database connection closed.
+2025-12-25 22:32:06,004 | INFO | email_helpers | _send_smtp_message | Email sent successfully to faruksedik@yahoo.com
+2025-12-25 22:32:06,171 | INFO | main | run_quote_dispatch | === Quote Dispatch Workflow Finished (Runtime: 36.30s) ===
+2025-12-25 22:32:06,171 | INFO | main | <module> | MindFuel App finished at 2025-12-25 22:32:06 (Total Runtime: 36.53s)
+2026-01-07 09:38:09,257 | INFO | main | <module> | MindFuel App started at 2026-01-07 09:38:09
+2026-01-07 09:38:09,257 | INFO | main | run_quote_dispatch | === Quote Dispatch Workflow Started ===
+2026-01-07 09:38:09,258 | INFO | quotes_api | fetch_quotes | Starting fetch from ZenQuotes API (limit=20, timeout=10s).
+2026-01-07 09:38:10,988 | DEBUG | quotes_api | fetch_quotes | ZenQuotes API responded with status code 200.
+2026-01-07 09:38:10,988 | DEBUG | quotes_api | fetch_quotes | ZenQuotes API response parsed successfully.
+2026-01-07 09:38:10,989 | INFO | quotes_api | fetch_quotes | Successfully fetched 20 quote(s) from ZenQuotes API.
+2026-01-07 09:38:10,990 | INFO | main | run_quote_dispatch | Fetched 20 quotes successfully from ZenQuotes API.
+2026-01-07 09:38:10,991 | INFO | main | run_quote_dispatch | Sending daily quotes...
+2026-01-07 09:38:10,991 | INFO | email_helpers | send_emails_to_subscribers | Starting daily email dispatch...
+2026-01-07 09:38:11,050 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:11,074 | INFO | db_helpers | get_eligible_subscribers | Fetched 3 eligible subscriber(s) for frequency='daily'.
+2026-01-07 09:38:11,075 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:11,075 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:11,075 | DEBUG | quotes_api | get_random_quote | Attempting to select a random quote.
+2026-01-07 09:38:11,075 | INFO | quotes_api | get_random_quote | Random quote selected by author='Oprah Winfrey'.
+2026-01-07 09:38:11,083 | DEBUG | email_helpers | build_message | Email message built for faruksedik@yahoo.com: 'Don't worry about being succes...'
+2026-01-07 09:38:14,667 | INFO | email_helpers | _send_smtp_message | Email sent successfully to faruksedik@yahoo.com
+2026-01-07 09:38:14,968 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:14,997 | INFO | db_helpers | log_email | Email log created: log_id=5, email=faruksedik@yahoo.com, status=sent, attempt=1
+2026-01-07 09:38:14,999 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:14,999 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:15,040 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:15,046 | INFO | db_helpers | update_last_sent | Updated last_email_received_at for user_id=1
+2026-01-07 09:38:15,047 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:15,047 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:15,048 | DEBUG | quotes_api | get_random_quote | Attempting to select a random quote.
+2026-01-07 09:38:15,048 | INFO | quotes_api | get_random_quote | Random quote selected by author='Lao Tzu'.
+2026-01-07 09:38:15,049 | DEBUG | email_helpers | build_message | Email message built for faruksedik@gmail.com: 'A leader is best when people b...'
+2026-01-07 09:38:18,100 | INFO | email_helpers | _send_smtp_message | Email sent successfully to faruksedik@gmail.com
+2026-01-07 09:38:18,359 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:18,363 | INFO | db_helpers | log_email | Email log created: log_id=6, email=faruksedik@gmail.com, status=sent, attempt=1
+2026-01-07 09:38:18,365 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:18,365 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:18,398 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:18,400 | INFO | db_helpers | update_last_sent | Updated last_email_received_at for user_id=2
+2026-01-07 09:38:18,401 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:18,402 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:18,402 | DEBUG | quotes_api | get_random_quote | Attempting to select a random quote.
+2026-01-07 09:38:18,402 | INFO | quotes_api | get_random_quote | Random quote selected by author='Denis Waitley'.
+2026-01-07 09:38:18,403 | DEBUG | email_helpers | build_message | Email message built for matthewtoba5@gmail.com: 'Change the changeable, accept ...'
+2026-01-07 09:38:21,387 | INFO | email_helpers | _send_smtp_message | Email sent successfully to matthewtoba5@gmail.com
+2026-01-07 09:38:21,594 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:21,597 | INFO | db_helpers | log_email | Email log created: log_id=7, email=matthewtoba5@gmail.com, status=sent, attempt=1
+2026-01-07 09:38:21,599 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:21,599 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:21,634 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:21,636 | INFO | db_helpers | update_last_sent | Updated last_email_received_at for user_id=4
+2026-01-07 09:38:21,638 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:21,638 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:21,638 | INFO | email_helpers | send_emails_to_subscribers | Daily email summary: 3/3 sent successfully.
+2026-01-07 09:38:21,639 | INFO | main | run_quote_dispatch | Sending weekly quotes...
+2026-01-07 09:38:21,639 | INFO | email_helpers | send_emails_to_subscribers | Starting weekly email dispatch...
+2026-01-07 09:38:21,782 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:21,785 | INFO | db_helpers | get_eligible_subscribers | Fetched 1 eligible subscriber(s) for frequency='weekly'.
+2026-01-07 09:38:21,785 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:21,785 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:21,786 | DEBUG | quotes_api | get_random_quote | Attempting to select a random quote.
+2026-01-07 09:38:21,786 | INFO | quotes_api | get_random_quote | Random quote selected by author='Denis Waitley'.
+2026-01-07 09:38:21,787 | DEBUG | email_helpers | build_message | Email message built for sedikjafar@gmail.com: 'Change the changeable, accept ...'
+2026-01-07 09:38:24,748 | INFO | email_helpers | _send_smtp_message | Email sent successfully to sedikjafar@gmail.com
+2026-01-07 09:38:24,952 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:24,956 | INFO | db_helpers | log_email | Email log created: log_id=8, email=sedikjafar@gmail.com, status=sent, attempt=1
+2026-01-07 09:38:24,958 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:24,959 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:25,096 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:25,098 | INFO | db_helpers | update_last_sent | Updated last_email_received_at for user_id=3
+2026-01-07 09:38:25,101 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:25,101 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:25,101 | INFO | email_helpers | send_emails_to_subscribers | Weekly email summary: 1/1 sent successfully.
+2026-01-07 09:38:25,101 | INFO | main | run_quote_dispatch | Sending summary email to admin...
+2026-01-07 09:38:25,102 | INFO | email_helpers | send_summary_to_admin | Generating daily summary report for 2026-01-07...
+2026-01-07 09:38:25,138 | DEBUG | db_helpers | db_connection | PostgreSQL connection opened (db=mindfuel_db host=localhost port=5432)
+2026-01-07 09:38:25,141 | INFO | db_helpers | get_logs_for_date | Retrieved 4 email log(s) for date 2026-01-07
+2026-01-07 09:38:25,142 | DEBUG | db_helpers | db_connection | Transaction committed successfully.
+2026-01-07 09:38:25,142 | DEBUG | db_helpers | db_connection | Database connection closed.
+2026-01-07 09:38:27,958 | INFO | email_helpers | _send_smtp_message | Email sent successfully to faruksedik@yahoo.com
+2026-01-07 09:38:28,114 | INFO | main | run_quote_dispatch | === Quote Dispatch Workflow Finished (Runtime: 18.86s) ===
+2026-01-07 09:38:28,115 | INFO | main | <module> | MindFuel App finished at 2026-01-07 09:38:28 (Total Runtime: 18.86s)
